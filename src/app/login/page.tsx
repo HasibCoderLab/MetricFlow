@@ -36,18 +36,18 @@ type PermissionRowProps = {
 
 function PermissionRow({ icon, title, description, scope }: PermissionRowProps) {
   return (
-    <li className="flex items-start gap-3 rounded-xl border border-line/80 bg-panel/50 px-3.5 py-3">
-      <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg border border-line bg-panel-raised text-muted">
+    <li className="flex items-start gap-3 rounded-xl border border-border bg-surface px-3.5 py-3">
+      <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-hover text-text-muted">
         {icon}
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-          <p className="text-sm font-medium text-ink">{title}</p>
-          <code className="rounded-md border border-line bg-canvas/70 px-1.5 py-0.5 font-mono text-[10px] text-muted">
+          <p className="text-sm font-medium text-text">{title}</p>
+          <code className="rounded-md border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-text-muted">
             {scope}
           </code>
         </div>
-        <p className="mt-1 text-xs leading-5 text-subtle">{description}</p>
+        <p className="mt-1 text-xs leading-5 text-text-subtle">{description}</p>
       </div>
     </li>
   );
@@ -66,16 +66,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
     : AUTH_ERROR_MESSAGES.Configuration;
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-canvas">
-      <div
-        aria-hidden="true"
-        className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-[680px]"
-      />
-      <div
-        aria-hidden="true"
-        className="grid-fade pointer-events-none absolute inset-x-0 top-0 h-[640px]"
-      />
-
+    <div className="relative isolate min-h-screen overflow-hidden bg-background">
       <div className="relative z-10 flex min-h-screen flex-col">
         <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8 lg:py-6">
           <Link
@@ -84,14 +75,14 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             aria-label="MetricFlow home"
           >
             <LogoMark className="size-8" />
-            <span className="text-[17px] font-semibold tracking-[-0.025em] text-ink">
+            <span className="text-[17px] font-semibold tracking-[-0.025em] text-text">
               MetricFlow
             </span>
           </Link>
 
           <Link
             href="/"
-            className="rounded-xl px-3 py-2 text-sm font-medium text-muted transition hover:text-ink"
+            className="rounded-xl px-3 py-2 text-sm font-medium text-text-muted transition hover:text-text"
           >
             Back to home
           </Link>
@@ -100,28 +91,28 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         <main className="mx-auto flex w-full max-w-6xl flex-1 items-center px-5 pb-16 pt-8 sm:px-8 sm:pt-12 lg:pb-24">
           <div className="grid w-full items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-16">
             <section aria-labelledby="login-info-heading" className="order-2 lg:order-1">
-              <div className="inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 px-3 py-1.5 text-xs font-medium text-muted backdrop-blur">
-                <span className="size-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(180,240,106,0.7)]" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text-muted">
+                <span className="size-1.5 rounded-full bg-primary" />
                 Google sign-in
               </div>
 
               <h1
                 id="login-info-heading"
-                className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-4xl lg:text-[2.75rem]"
+                className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.035em] text-text sm:text-4xl lg:text-[2.75rem]"
               >
                 One secure sign-in.
-                <span className="block text-accent-strong">Read-only YouTube access.</span>
+                <span className="block text-primary">Read-only YouTube access.</span>
               </h1>
 
-              <p className="mt-4 max-w-xl text-sm leading-6 text-muted sm:text-[15px] sm:leading-7">
+              <p className="mt-4 max-w-xl text-sm leading-6 text-text-muted sm:text-[15px] sm:leading-7">
                 Continue with your Google account. Before you return to MetricFlow,
                 Google shows the exact permissions this workspace asks for.
               </p>
 
-              <div className="mt-7 max-w-xl rounded-2xl border border-line bg-panel/70 p-4 sm:p-5">
+              <div className="mt-7 max-w-xl rounded-2xl border border-border bg-surface p-4 sm:p-5">
                 <div className="flex items-center gap-2.5">
-                  <ShieldCheckIcon className="size-4 text-accent" />
-                  <h2 className="text-sm font-semibold text-ink">
+                  <ShieldCheckIcon className="size-4 text-primary" />
+                  <h2 className="text-sm font-semibold text-text">
                     Access requested at sign-in
                   </h2>
                 </div>
@@ -147,8 +138,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
                   />
                 </ul>
 
-                <p className="mt-4 flex items-start gap-2 border-t border-line pt-4 text-xs leading-5 text-subtle">
-                  <LockIcon className="mt-0.5 size-3.5 shrink-0 text-muted" />
+                <p className="mt-4 flex items-start gap-2 border-t border-border pt-4 text-xs leading-5 text-text-subtle">
+                  <LockIcon className="mt-0.5 size-3.5 shrink-0 text-text-muted" />
                   MetricFlow can read YouTube data. It cannot upload, edit, comment, or
                   delete anything on your channel.
                 </p>
@@ -156,27 +147,22 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             </section>
 
             <section aria-labelledby="login-card-heading" className="relative order-1 lg:order-2">
-              <div
-                aria-hidden="true"
-                className="absolute -z-10 rounded-[36px] bg-accent/[0.045] blur-2xl"
-              />
-
-              <div className="rounded-[28px] border border-line bg-panel/90 p-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] backdrop-blur-sm">
-                <div className="rounded-[21px] border border-line bg-[#090e13] p-6 sm:p-8">
-                  <span className="flex size-11 items-center justify-center rounded-2xl border border-line-strong bg-panel-raised">
+              <div className="rounded-[28px] border border-border bg-surface p-2 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.08)]">
+                <div className="rounded-[21px] border border-border bg-background p-6 sm:p-8">
+                  <span className="flex size-11 items-center justify-center rounded-2xl border border-border bg-surface-hover">
                     <LogoMark className="size-6" />
                   </span>
 
-                  <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
+                  <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
                     Welcome back
                   </p>
                   <h2
                     id="login-card-heading"
-                    className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink"
+                    className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-text"
                   >
                     Sign in to MetricFlow
                   </h2>
-                  <p className="mt-2.5 text-sm leading-6 text-muted">
+                  <p className="mt-2.5 text-sm leading-6 text-text-muted">
                     Use Google to sign in and connect read-only YouTube access. No
                     password is needed.
                   </p>
@@ -184,7 +170,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
                   {errorMessage ? (
                     <div
                       role="alert"
-                      className="mt-6 flex items-start gap-2.5 rounded-xl border border-danger/25 bg-danger/10 px-3.5 py-3 text-xs leading-5 text-[#ffc9c9]"
+                      className="mt-6 flex items-start gap-2.5 rounded-xl border border-danger/25 bg-danger-light px-3.5 py-3 text-xs leading-5 text-danger-ink"
                     >
                       <AlertCircleIcon className="mt-0.5 size-4 shrink-0" />
                       <p>{errorMessage}</p>
@@ -195,14 +181,14 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
                     <GoogleSignInButton disabled={!configured} />
                   </div>
 
-                  <p className="mt-5 flex items-start gap-2 text-xs leading-5 text-subtle">
+                  <p className="mt-5 flex items-start gap-2 text-xs leading-5 text-text-subtle">
                     <LockIcon className="mt-0.5 size-3.5 shrink-0" />
                     You will continue on Google&apos;s consent screen, then return to
                     your dashboard.
                   </p>
 
-                  <div className="mt-6 border-t border-line pt-5">
-                    <p className="text-xs leading-5 text-subtle">
+                  <div className="mt-6 border-t border-border pt-5">
+                    <p className="text-xs leading-5 text-text-subtle">
                       MetricFlow stores Google tokens encrypted and never sends them to
                       your browser. You can remove access at any time in your Google
                       Account.
@@ -214,8 +200,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           </div>
         </main>
 
-        <footer className="border-t border-line/70">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <footer className="border-t border-border/70">
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <p>MetricFlow</p>
             <p>Google OAuth 2.0 · Read-only YouTube access</p>
           </div>

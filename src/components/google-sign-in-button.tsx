@@ -20,7 +20,7 @@ export function GoogleSignInButton({ disabled = false }: { disabled?: boolean })
         <button
           type="submit"
           disabled={isDisabled}
-          className="group inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-[#f2f5f8] px-5 text-sm font-semibold text-[#0a0c0f] shadow-[0_16px_44px_-18px_rgba(255,255,255,0.4)] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
+          className="group inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-ink shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? (
             <svg
@@ -64,9 +64,9 @@ export function GoogleSignInButton({ disabled = false }: { disabled?: boolean })
       {state.error ? (
         <div
           role="alert"
-          className="mt-4 flex items-start gap-2.5 rounded-xl border border-danger/25 bg-danger/10 px-3.5 py-3 text-xs leading-5 text-[#ffc9c9]"
+          className="mt-4 flex items-start gap-2.5 rounded-xl border border-danger/20 bg-danger-light px-3.5 py-3 text-xs leading-5 text-danger-ink"
         >
-          <AlertCircleIcon className="mt-0.5 size-4 shrink-0" />
+          <AlertCircleIcon className="mt-0.5 size-4 shrink-0 text-danger" />
           <p>{state.error}</p>
         </div>
       ) : null}

@@ -59,14 +59,14 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         {showWelcome ? (
           <div
             role="status"
-            className="flex items-start gap-3 rounded-2xl border border-success/20 bg-success/10 px-4 py-3.5"
+            className="flex items-start gap-3 rounded-2xl border border-success/20 bg-success-light px-4 py-3.5"
           >
-            <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-success/15 text-success">
+            <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-success-light text-success">
               <CheckIcon className="size-3" />
             </span>
             <div>
-              <p className="text-sm font-medium text-ink">Signed in successfully.</p>
-              <p className="mt-0.5 text-xs leading-5 text-muted">
+              <p className="text-sm font-medium text-text">Signed in successfully.</p>
+              <p className="mt-0.5 text-xs leading-5 text-text-muted">
                 Your Google account is connected with read-only YouTube access. Connect your
                 channel to start collecting analytics.
               </p>
@@ -75,13 +75,13 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         ) : null}
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
             Overview
           </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-text sm:text-4xl">
             {firstName ? `Welcome, ${firstName}.` : "Welcome to MetricFlow."}
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-text-muted">
             MetricFlow uses the read-only YouTube access you granted at sign-in. No channel is
             stored for this account yet.
           </p>
@@ -89,18 +89,18 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
         <section
           aria-labelledby="connect-channel-heading"
-          className="rounded-2xl border border-line bg-panel/70 p-6 sm:p-8"
+          className="rounded-2xl border border-border bg-surface p-6 sm:p-8"
         >
-          <div className="flex size-12 items-center justify-center rounded-2xl border border-line-strong bg-panel-raised text-accent">
+          <div className="flex size-12 items-center justify-center rounded-2xl border border-border bg-surface-hover text-primary">
             <YouTubeIcon className="size-5" />
           </div>
           <h2
             id="connect-channel-heading"
-            className="mt-4 text-xl font-semibold tracking-[-0.025em] text-ink"
+            className="mt-4 text-xl font-semibold tracking-[-0.025em] text-text"
           >
             Connect your YouTube channel
           </h2>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
+          <p className="mt-2 max-w-xl text-sm leading-6 text-text-muted">
             Run the first sync to discover your channel, import your uploads, and fetch the last
             365 days of YouTube Analytics.
           </p>
@@ -108,14 +108,14 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           {connection.lastError ? (
             <div
               role="status"
-              className="mt-4 rounded-xl border border-warning/25 bg-warning/10 px-4 py-3 text-xs leading-5 text-warning"
+              className="mt-4 rounded-xl border border-warning/25 bg-warning-light px-4 py-3 text-xs leading-5 text-warning-ink"
             >
               {connection.lastError}
             </div>
           ) : null}
 
           {needsReconnect ? (
-            <div className="mt-4 rounded-xl border border-warning/25 bg-warning/10 px-4 py-3 text-xs leading-5 text-warning">
+            <div className="mt-4 rounded-xl border border-warning/25 bg-warning-light px-4 py-3 text-xs leading-5 text-warning-ink">
               Google access expired or was revoked. Sign out and sign in again, then keep both
               YouTube permissions checked.
             </div>
@@ -126,8 +126,8 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             {needsReconnect ? <SignOutButton variant="compact" /> : null}
           </div>
 
-          <p className="mt-5 flex items-start gap-2 border-t border-line pt-4 text-xs leading-5 text-subtle">
-            <ShieldCheckIcon className="mt-0.5 size-3.5 shrink-0 text-muted" />
+          <p className="mt-5 flex items-start gap-2 border-t border-border pt-4 text-xs leading-5 text-text-subtle">
+            <ShieldCheckIcon className="mt-0.5 size-3.5 shrink-0 text-text-muted" />
             All YouTube requests run on the server. Google tokens stay encrypted and are never sent
             to the browser.
           </p>
@@ -143,14 +143,14 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       {showWelcome ? (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-2xl border border-success/20 bg-success/10 px-4 py-3.5"
+          className="flex items-start gap-3 rounded-2xl border border-success/20 bg-success-light px-4 py-3.5"
         >
-          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-success/15 text-success">
+          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-success-light text-success">
             <CheckIcon className="size-3" />
           </span>
           <div>
-            <p className="text-sm font-medium text-ink">Signed in successfully.</p>
-            <p className="mt-0.5 text-xs leading-5 text-muted">
+            <p className="text-sm font-medium text-text">Signed in successfully.</p>
+            <p className="mt-0.5 text-xs leading-5 text-text-muted">
               Your Google account is connected. Channel data below comes from your YouTube channel.
             </p>
           </div>
@@ -159,10 +159,10 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
       <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
             Overview
           </p>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
+          <p className="mt-2 max-w-xl text-sm leading-6 text-text-muted">
             Read-only YouTube analytics. Lifetime channel statistics and date-range analytics are
             shown separately so their sources stay clear.
           </p>
@@ -176,7 +176,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
       <section
         aria-label="Analytics controls"
-        className="rounded-2xl border border-line bg-panel/50 p-4 sm:p-5"
+        className="rounded-2xl border border-border bg-surface/50 p-4 sm:p-5"
       >
         <RangeFilter
           activeRange={range.key}
@@ -188,15 +188,15 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         {rangeError ? (
           <div
             role="alert"
-            className="mt-3 rounded-xl border border-warning/25 bg-warning/10 px-4 py-3 text-xs leading-5 text-warning"
+            className="mt-3 rounded-xl border border-warning/25 bg-warning-light px-4 py-3 text-xs leading-5 text-warning-ink"
           >
             {rangeError} Showing the last 28 days instead.
           </div>
         ) : null}
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line/70 pt-4">
-          <p className="text-xs text-subtle">
-            Showing <span className="font-medium text-muted">{range.label}</span> (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
+          <p className="text-xs text-text-subtle">
+            Showing <span className="font-medium text-text-muted">{range.label}</span> (
             {formatDateOnlyUTC(range.startDate)} → {formatDateOnlyUTC(range.endDate)} UTC)
           </p>
           <ExportMenu

@@ -37,16 +37,7 @@ export default async function HomePage() {
   const user = await getCurrentUser();
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-canvas">
-      <div
-        aria-hidden="true"
-        className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-[720px]"
-      />
-      <div
-        aria-hidden="true"
-        className="grid-fade pointer-events-none absolute inset-x-0 top-0 h-[680px]"
-      />
-
+    <div className="relative isolate min-h-screen overflow-hidden bg-background">
       <div className="relative z-10 flex min-h-screen flex-col">
         <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8 lg:py-6">
           <Link
@@ -55,7 +46,7 @@ export default async function HomePage() {
             aria-label="MetricFlow home"
           >
             <LogoMark className="size-8" />
-            <span className="text-[17px] font-semibold tracking-[-0.025em] text-ink">
+            <span className="text-[17px] font-semibold tracking-[-0.025em] text-text">
               MetricFlow
             </span>
           </Link>
@@ -64,18 +55,18 @@ export default async function HomePage() {
             {user ? (
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2 rounded-xl border border-line bg-panel/70 px-3.5 py-2 text-sm font-medium text-ink transition hover:border-line-strong hover:bg-panel-raised"
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text transition hover:border-border-strong hover:bg-surface-hover"
               >
                 Open dashboard
-                <ArrowRightIcon className="size-4 text-accent" />
+                <ArrowRightIcon className="size-4 text-primary" />
               </Link>
             ) : (
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 rounded-xl border border-line bg-panel/70 px-3.5 py-2 text-sm font-medium text-ink transition hover:border-line-strong hover:bg-panel-raised"
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text transition hover:border-border-strong hover:bg-surface-hover"
               >
                 Sign in
-                <ArrowRightIcon className="size-4 text-muted" />
+                <ArrowRightIcon className="size-4 text-text-muted" />
               </Link>
             )}
           </nav>
@@ -83,20 +74,20 @@ export default async function HomePage() {
 
         <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:pb-24 lg:pt-20">
           <section aria-labelledby="hero-heading" className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 px-3 py-1.5 text-xs font-medium text-muted backdrop-blur">
-              <span className="size-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(180,240,106,0.7)]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text-muted backdrop-blur">
+              <span className="size-1.5 rounded-full bg-primary" />
               YouTube analytics workspace
             </div>
 
             <h1
               id="hero-heading"
-              className="mt-6 text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-6xl lg:text-[4.25rem]"
+              className="mt-6 text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-text sm:text-6xl lg:text-[4.25rem]"
             >
               YouTube analytics,
-              <span className="block text-accent-strong">brought into focus.</span>
+              <span className="block text-primary">brought into focus.</span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted sm:text-[17px] sm:leading-8">
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-text-muted sm:text-[17px] sm:leading-8">
               MetricFlow is a focused workspace for YouTube analytics. Start with secure
               Google sign-in and read-only YouTube access. Analytics tools arrive in the
               next phase.
@@ -106,7 +97,7 @@ export default async function HomePage() {
               {user ? (
                 <Link
                   href="/dashboard"
-                  className="inline-flex h-12 items-center justify-center gap-2.5 rounded-xl bg-accent px-6 text-sm font-semibold text-accent-ink shadow-[0_14px_40px_-16px_rgba(180,240,106,0.7)] transition hover:bg-accent-strong"
+                  className="inline-flex h-12 items-center justify-center gap-2.5 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-ink shadow-[0_14px_40px_-16px_rgba(37,99,235,0.4)] transition hover:bg-primary-hover"
                 >
                   Open dashboard
                   <ArrowRightIcon className="size-4" />
@@ -114,7 +105,7 @@ export default async function HomePage() {
               ) : (
                 <Link
                   href="/login"
-                  className="inline-flex h-12 items-center justify-center gap-2.5 rounded-xl bg-[#f2f5f8] px-6 text-sm font-semibold text-[#0a0c0f] shadow-[0_16px_44px_-18px_rgba(255,255,255,0.45)] transition hover:bg-white"
+                  className="inline-flex h-12 items-center justify-center gap-2.5 rounded-xl bg-surface px-6 text-sm font-semibold text-text shadow-[0_4px_12px_-4px_rgba(0,0,0,0.08)] border border-border transition hover:bg-surface-hover"
                 >
                   <GoogleIcon className="size-[18px]" />
                   Continue with Google
@@ -123,7 +114,7 @@ export default async function HomePage() {
               )}
             </div>
 
-            <p className="mt-4 flex items-center justify-center gap-2 text-xs leading-5 text-subtle">
+            <p className="mt-4 flex items-center justify-center gap-2 text-xs leading-5 text-text-subtle">
               <LockIcon className="size-3.5 shrink-0" />
               Read-only access. Encrypted tokens. No channel changes.
             </p>
@@ -136,13 +127,13 @@ export default async function HomePage() {
             {featureCards.map(({ icon: Icon, title, description }) => (
               <article
                 key={title}
-                className="rounded-2xl border border-line bg-panel/65 p-5 backdrop-blur-sm sm:p-6"
+                className="rounded-2xl border border-border bg-surface/65 p-5 sm:p-6"
               >
-                <span className="flex size-10 items-center justify-center rounded-xl border border-line bg-panel-raised text-accent">
+                <span className="flex size-10 items-center justify-center rounded-xl border border-border bg-surface-hover text-primary">
                   <Icon className="size-[18px]" />
                 </span>
-                <h2 className="mt-4 text-sm font-semibold text-ink">{title}</h2>
-                <p className="mt-2 text-xs leading-5 text-muted sm:text-[13px] sm:leading-6">
+                <h2 className="mt-4 text-sm font-semibold text-text">{title}</h2>
+                <p className="mt-2 text-xs leading-5 text-text-muted sm:text-[13px] sm:leading-6">
                   {description}
                 </p>
               </article>
@@ -150,8 +141,8 @@ export default async function HomePage() {
           </section>
         </main>
 
-        <footer className="border-t border-line/70">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <footer className="border-t border-border/70">
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <p>MetricFlow</p>
             <p>Google OAuth 2.0 · Read-only YouTube access</p>
           </div>

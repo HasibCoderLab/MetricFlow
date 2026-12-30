@@ -21,22 +21,22 @@ type AnalyticsSectionsProps = {
 export function AnalyticsSkeleton() {
   return (
     <div aria-hidden="true" className="animate-pulse space-y-6">
-      <div className="h-16 rounded-2xl border border-line bg-panel/60" />
+      <div className="h-16 rounded-2xl border border-border bg-surface" />
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="h-28 rounded-2xl border border-line bg-panel/60" />
-        <div className="h-28 rounded-2xl border border-line bg-panel/60" />
-        <div className="h-28 rounded-2xl border border-line bg-panel/60" />
+        <div className="h-28 rounded-2xl border border-border bg-surface" />
+        <div className="h-28 rounded-2xl border border-border bg-surface" />
+        <div className="h-28 rounded-2xl border border-border bg-surface" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="h-28 rounded-2xl border border-line bg-panel/60" />
-        <div className="h-28 rounded-2xl border border-line bg-panel/60" />
-        <div className="h-28 rounded-2xl border border-line bg-panel/60" />
-        <div className="h-28 rounded-2xl border border-line bg-panel/60" />
+        <div className="h-28 rounded-2xl border border-border bg-surface" />
+        <div className="h-28 rounded-2xl border border-border bg-surface" />
+        <div className="h-28 rounded-2xl border border-border bg-surface" />
+        <div className="h-28 rounded-2xl border border-border bg-surface" />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="h-80 rounded-2xl border border-line bg-panel/60 lg:col-span-2" />
-        <div className="h-80 rounded-2xl border border-line bg-panel/60" />
-        <div className="h-80 rounded-2xl border border-line bg-panel/60" />
+        <div className="h-80 rounded-2xl border border-border bg-surface lg:col-span-2" />
+        <div className="h-80 rounded-2xl border border-border bg-surface" />
+        <div className="h-80 rounded-2xl border border-border bg-surface" />
       </div>
     </div>
   );
@@ -65,20 +65,20 @@ export async function AnalyticsSections({ userId, range }: AnalyticsSectionsProp
     return (
       <section
         aria-labelledby="analytics-error-heading"
-        className="rounded-2xl border border-danger/25 bg-danger/10 p-5 sm:p-6"
+        className="rounded-2xl border border-danger/25 bg-danger-light p-5 sm:p-6"
       >
         <div className="flex items-start gap-3">
           <AlertCircleIcon className="mt-0.5 size-5 shrink-0 text-danger" />
           <div className="min-w-0">
             <h2
               id="analytics-error-heading"
-              className="text-sm font-semibold text-ink"
+              className="text-sm font-semibold text-text"
             >
               Analytics could not be loaded
             </h2>
-            <p className="mt-1 text-sm leading-6 text-[#ffc9c9]">{report.error.message}</p>
+            <p className="mt-1 text-sm leading-6 text-danger-ink">{report.error.message}</p>
             {needsAuth ? (
-              <p className="mt-2 text-xs leading-5 text-muted">
+              <p className="mt-2 text-xs leading-5 text-text-muted">
                 Sign out and sign in again, then keep both YouTube permissions checked.
               </p>
             ) : (
@@ -96,18 +96,18 @@ export async function AnalyticsSections({ userId, range }: AnalyticsSectionsProp
     return (
       <section
         aria-labelledby="analytics-empty-heading"
-        className="rounded-2xl border border-line bg-panel/60 px-6 py-10 text-center sm:py-12"
+        className="rounded-2xl border border-border bg-surface px-6 py-10 text-center sm:py-12"
       >
-        <div className="mx-auto flex size-12 items-center justify-center rounded-2xl border border-line-strong bg-panel-raised text-muted">
+        <div className="mx-auto flex size-12 items-center justify-center rounded-2xl border border-border bg-surface-hover text-text-muted">
           <BarChartIcon />
         </div>
         <h2
           id="analytics-empty-heading"
-          className="mt-4 text-lg font-semibold tracking-[-0.02em] text-ink"
+          className="mt-4 text-lg font-semibold tracking-[-0.02em] text-text"
         >
           No analytics data for this range yet
         </h2>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">
+        <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-text-muted">
           Run a sync to collect daily analytics from the YouTube Analytics API. YouTube can delay
           analytics data by one to three days.
         </p>
@@ -127,16 +127,16 @@ export async function AnalyticsSections({ userId, range }: AnalyticsSectionsProp
       {report.notice ? (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-2xl border border-warning/25 bg-warning/10 px-4 py-3 text-xs leading-5 text-warning"
+          className="flex items-start gap-2.5 rounded-2xl border border-warning/25 bg-warning-light px-4 py-3 text-xs leading-5 text-warning-ink"
         >
           <InfoIcon className="mt-0.5 size-4 shrink-0" />
           <p>{report.notice}</p>
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-subtle">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-subtle">
         <span>
-          Date-range analytics · <span className="text-muted">{range.label}</span> (
+          Date-range analytics · <span className="text-text-muted">{range.label}</span> (
           {formatDateOnlyUTC(range.startDate)} → {formatDateOnlyUTC(range.endDate)} UTC)
         </span>
         <span>
@@ -146,8 +146,8 @@ export async function AnalyticsSections({ userId, range }: AnalyticsSectionsProp
       </div>
 
       {isDelayedRange ? (
-        <div className="flex items-start gap-2.5 rounded-2xl border border-line bg-panel/60 px-4 py-3 text-xs leading-5 text-muted">
-          <InfoIcon className="mt-0.5 size-4 shrink-0 text-subtle" />
+        <div className="flex items-start gap-2.5 rounded-2xl border border-border bg-surface px-4 py-3 text-xs leading-5 text-text-muted">
+          <InfoIcon className="mt-0.5 size-4 shrink-0 text-text-subtle" />
           <p>
             YouTube Analytics data is available through{" "}
             {formatDateOnlyUTC(report.latestStoredDate ?? range.endDate)}. Recent days can be
@@ -244,15 +244,15 @@ export async function AnalyticsSections({ userId, range }: AnalyticsSectionsProp
           subtitle="Daily values returned by the YouTube Analytics API. Only days with returned data appear."
         />
         <div className="grid gap-4 lg:grid-cols-2">
-          <article className="rounded-2xl border border-line bg-panel/70 p-5 sm:p-6 lg:col-span-2">
+          <article className="rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-2">
             <LineChart
               points={points.map((point) => ({ date: point.date, value: point.views }))}
               unit="count"
               title="Views per day"
-              color="accent"
+              color="primary"
             />
           </article>
-          <article className="rounded-2xl border border-line bg-panel/70 p-5 sm:p-6">
+          <article className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
             <BarChart
               points={points.map((point) => ({
                 date: point.date,
@@ -263,7 +263,7 @@ export async function AnalyticsSections({ userId, range }: AnalyticsSectionsProp
               color="blue"
             />
           </article>
-          <article className="rounded-2xl border border-line bg-panel/70 p-5 sm:p-6">
+          <article className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
             <BarChart
               points={points.map((point) => ({
                 date: point.date,
@@ -274,7 +274,7 @@ export async function AnalyticsSections({ userId, range }: AnalyticsSectionsProp
               color="warning"
             />
             {!hasSubscriberData ? (
-              <p className="mt-2 text-[11px] text-subtle">
+              <p className="mt-2 text-[11px] text-text-subtle">
                 YouTube Analytics returned zero subscriber changes for this range.
               </p>
             ) : null}

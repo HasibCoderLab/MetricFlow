@@ -283,6 +283,8 @@ The schema is in `prisma/schema.prisma`.
 | `GET` | `/api/auth/google` | Public | Starts Google OAuth and sets the transaction cookie |
 | `GET` | `/api/auth/google/callback` | Public | Validates the callback and creates the session |
 
+Sign out shows a confirmation pop-up. Click Yes to finish, or No (or close the pop-up) to stay. The pop-up closes with Escape or by clicking the page. It opens with a short animation.
+
 Sign out uses a Next.js server action in `src/app/actions/auth.ts`. It is not a public page route.
 
 ## Project structure
@@ -314,7 +316,7 @@ Sign out uses a Next.js server action in `src/app/actions/auth.ts`. It is not a 
 │   │   └── page.tsx               Public homepage
 │   ├── components/
 │   │   ├── icons.tsx              Inline SVG icons
-│   │   └── sign-out-button.tsx    Client sign-out form
+│   │   └── sign-out-button.tsx    Client sign-out with a Yes/No confirmation pop-up
 │   ├── generated/prisma/          Generated client, git-ignored
 │   └── lib/
 │       ├── auth.ts                Sessions and current-user lookup

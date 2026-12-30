@@ -18,12 +18,12 @@ export type ChartPoint = {
   value: number;
 };
 
-export type ChartColor = "accent" | "blue" | "warning";
+export type ChartColor = "primary" | "blue" | "warning";
 
 const COLORS: Record<ChartColor, string> = {
-  accent: "#b4f06a",
-  blue: "#6aa8ff",
-  warning: "#f6c76a",
+  primary: "#2563EB",
+  blue: "#3B82F6",
+  warning: "#F59E0B",
 };
 
 const VIEW_WIDTH = 760;
@@ -95,7 +95,7 @@ function TimeSeriesChart({
   variant,
   unit,
   title,
-  color = "accent",
+  color = "primary",
 }: TimeSeriesChartProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const gradientId = useId();
@@ -156,8 +156,8 @@ function TimeSeriesChart({
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <p className="text-xs font-medium text-muted">{title}</p>
-        <p className="text-xs font-medium text-ink" aria-live="polite">
+        <p className="text-xs font-medium text-text-muted">{title}</p>
+        <p className="text-xs font-medium text-text" aria-live="polite">
           {activePoint
             ? `${formatDateOnlyUTC(activePoint.date)} · ${formatValue(activePoint.value, unit)}`
             : "Hover or tap to inspect"}
@@ -173,7 +173,7 @@ function TimeSeriesChart({
       >
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={stroke} stopOpacity="0.26" />
+            <stop offset="0%" stopColor={stroke} stopOpacity="0.2" />
             <stop offset="100%" stopColor={stroke} stopOpacity="0" />
           </linearGradient>
         </defs>
@@ -188,7 +188,7 @@ function TimeSeriesChart({
                 x2={VIEW_WIDTH - PADDING.right}
                 y1={y}
                 y2={y}
-                stroke="#1c2530"
+                stroke="#E2E8F0"
                 strokeWidth="1"
               />
               <text
@@ -196,7 +196,7 @@ function TimeSeriesChart({
                 y={y + 3.5}
                 textAnchor="end"
                 fontSize="10"
-                fill="#647284"
+                fill="#64748B"
               >
                 {formatAxis(tick, unit)}
               </text>
@@ -214,7 +214,7 @@ function TimeSeriesChart({
             y={VIEW_HEIGHT - 8}
             textAnchor="middle"
             fontSize="10"
-            fill="#647284"
+            fill="#64748B"
           >
             {formatShortDateUtc(points[index].date)}
           </text>
@@ -226,7 +226,7 @@ function TimeSeriesChart({
             x2={activeX}
             y1={PADDING.top}
             y2={baseline}
-            stroke="#2b3746"
+            stroke="#CBD5E1"
             strokeWidth="1"
             strokeDasharray="3 3"
           />
@@ -250,7 +250,7 @@ function TimeSeriesChart({
                     cx={xFor(index)}
                     cy={yFor(point.value)}
                     r={activeIndex === index ? 4 : 2.4}
-                    fill={activeIndex === index ? stroke : "#0c1117"}
+                    fill={activeIndex === index ? stroke : "#FFFFFF"}
                     stroke={stroke}
                     strokeWidth="1.6"
                   />
@@ -276,7 +276,7 @@ function TimeSeriesChart({
                 height={height}
                 rx={Math.min(3, barWidth / 2)}
                 fill={stroke}
-                opacity={activeIndex === null || activeIndex === index ? 0.88 : 0.32}
+                opacity={activeIndex === null || activeIndex === index ? 0.9 : 0.35}
               />
             );
           })

@@ -10,16 +10,16 @@ export function LogoMark({ className }: { className?: string }) {
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="32" height="32" rx="9" fill="#B4F06A" />
+      <rect width="32" height="32" rx="9" fill="#2563EB" />
       <path
         d="M7.5 21.5 12.75 14.8l4.45 3.25L24.5 9.5"
         fill="none"
-        stroke="#0A1204"
+        stroke="#ffffff"
         strokeWidth="2.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="24.5" cy="9.5" r="2.2" fill="#0A1204" />
+      <circle cx="24.5" cy="9.5" r="2.2" fill="#ffffff" />
     </svg>
   );
 }
@@ -235,6 +235,25 @@ export function EyeIcon({ className }: { className?: string }) {
       <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
       <circle cx="12" cy="12" r="2.7" />
     </StrokeIcon>
+  );
+}
+
+export function XIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="m6 6 12 12M18 6 6 18"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
 

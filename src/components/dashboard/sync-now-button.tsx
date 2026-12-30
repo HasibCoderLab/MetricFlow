@@ -78,8 +78,8 @@ export function SyncNowButton({ variant = "primary", label = "Sync now" }: SyncN
 
   const buttonClass =
     variant === "primary"
-      ? "inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink shadow-[0_12px_32px_-16px_rgba(180,240,106,0.75)] transition hover:bg-accent-strong disabled:cursor-wait disabled:opacity-70"
-      : "inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-line bg-panel-raised px-3.5 text-xs font-medium text-ink transition hover:border-line-strong hover:text-accent-strong disabled:cursor-wait disabled:opacity-60";
+      ? "inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-ink shadow-sm transition hover:bg-primary-hover disabled:cursor-wait disabled:opacity-70"
+      : "inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3.5 text-xs font-medium text-text transition hover:bg-surface-hover disabled:cursor-wait disabled:opacity-60";
 
   const isLoading = state.status === "loading";
 
