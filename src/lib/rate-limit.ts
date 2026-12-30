@@ -32,14 +32,14 @@ function removeExpiredBuckets(now: number): void {
   }
 }
 
-export function getClientIdentifier(request: Request): string {
-  const forwardedFor = request.headers.get("x-forwarded-for");
+export function getClientIdentifier(headers: Headers): string {
+  const forwardedFor = headers.get("x-forwarded-for");
 
   if (forwardedFor) {
     return forwardedFor.split(",")[0]?.trim() || "unknown";
   }
 
-  return request.headers.get("x-real-ip")?.trim() || "unknown";
+  return headers.get("x-real-ip")?.trim() || "unknown";
 }
 
 /**

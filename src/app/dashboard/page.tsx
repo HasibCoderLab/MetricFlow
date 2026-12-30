@@ -12,18 +12,38 @@ import {
 import { requireUser } from "@/lib/auth";
 import { formatDateUTC, getDisplayName, getFirstName } from "@/lib/format";
 import {
+  refreshGoogleCredentialIfNeeded,
   YOUTUBE_ANALYTICS_READONLY_SCOPE,
   YOUTUBE_READONLY_SCOPE,
-} from "@/lib/google-oauth";
+  type GoogleConnection,
+} from "@/lib/google-credentials";
 
 export const metadata: Metadata = {
   title: "Overview",
 };
 
-export default async function DashboardPage() {
-  const user = await requireUser();
+type DashboardPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export default async function DashboardPage({ searchParams }: DashboardPageProps) {
+  const [user, params] = await Promise.all([requireUser(), searchParams]);
   const displayName = getDisplayName(user.name, user.email);
   const firstName = getFirstName(user.name);
+  const showWelcome = params.welcome === "1";
+
+  let connection: GoogleConnection;
+
+  try {
+    connection = await refreshGoogleCredentialIfNeeded(user.id);
+  } catch (error) {
+    console.error(
+      "Unable to check Google credential status.",
+      error instanceof Error ? error.name : "UnknownError",
+    );
+    connection = { status: "refresh_failed", expiresAt: null, refreshed: false };
+  }
+
   const grantedScopes = new Set(user.youtubeScopes);
 
   const scopeRows = [
@@ -43,9 +63,44 @@ export default async function DashboardPage() {
     },
   ];
   const allScopesGranted = scopeRows.every((row) => row.granted);
+  const connectionHealthy =
+    allScopesGranted &&
+    (connection.status === "connected" || connection.status === "refreshed");
+
+  let connectionMessage: string | null = null;
+
+  if (allScopesGranted) {
+    if (connection.status === "reauth_required") {
+      connectionMessage =
+        "Google access expired and could not be renewed. Sign out and sign in again to reconnect.";
+    } else if (connection.status === "refresh_failed") {
+      connectionMessage =
+        "MetricFlow could not refresh Google access just now. Reload the page, or sign in again if this continues.";
+    } else if (connection.status === "not_connected") {
+      connectionMessage =
+        "No Google credential is stored for this account. Sign out and sign in again.";
+    }
+  }
 
   return (
     <div>
+      {showWelcome ? (
+        <div
+          role="status"
+          className="mb-6 flex items-start gap-3 rounded-2xl border border-success/20 bg-success/10 px-4 py-3.5"
+        >
+          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-success/15 text-success">
+            <CheckIcon className="size-3" />
+          </span>
+          <div>
+            <p className="text-sm font-medium text-ink">Signed in successfully.</p>
+            <p className="mt-0.5 text-xs leading-5 text-muted">
+              Your Google account is connected. Review the read-only access below.
+            </p>
+          </div>
+        </div>
+      ) : null}
+
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
@@ -66,10 +121,7 @@ export default async function DashboardPage() {
         </span>
       </div>
 
-      <section
-        aria-label="Connection status"
-        className="mt-8 grid gap-4 md:grid-cols-2"
-      >
+      <section aria-label="Connection status" className="mt-8 grid gap-4 md:grid-cols-2">
         <article className="rounded-2xl border border-line bg-panel/80 p-5 sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
@@ -78,12 +130,24 @@ export default async function DashboardPage() {
               </span>
               <div>
                 <h2 className="text-sm font-semibold text-ink">Google account</h2>
-                <p className="mt-0.5 text-xs text-subtle">Identity verified by Google</p>
+                <p className="mt-0.5 text-xs text-subtle">
+                  {connectionHealthy ? "Identity verified by Google" : "Needs attention"}
+                </p>
               </div>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-success/20 bg-success/10 px-2.5 py-1 text-[11px] font-medium text-success">
-              <CheckIcon className="size-3" />
-              Connected
+            <span
+              className={
+                connectionHealthy
+                  ? "inline-flex shrink-0 items-center gap-1.5 rounded-full border border-success/20 bg-success/10 px-2.5 py-1 text-[11px] font-medium text-success"
+                  : "inline-flex shrink-0 items-center gap-1.5 rounded-full border border-warning/25 bg-warning/10 px-2.5 py-1 text-[11px] font-medium text-warning"
+              }
+            >
+              {connectionHealthy ? (
+                <CheckIcon className="size-3" />
+              ) : (
+                <AlertCircleIcon className="size-3" />
+              )}
+              {connectionHealthy ? "Connected" : "Action needed"}
             </span>
           </div>
 
@@ -103,6 +167,15 @@ export default async function DashboardPage() {
               </dd>
             </div>
           </dl>
+
+          {connectionMessage ? (
+            <div
+              role="status"
+              className="mt-5 rounded-xl border border-warning/25 bg-warning/10 p-3.5 text-xs leading-5 text-warning"
+            >
+              {connectionMessage}
+            </div>
+          ) : null}
         </article>
 
         <article className="rounded-2xl border border-line bg-panel/80 p-5 sm:p-6">
@@ -166,8 +239,8 @@ export default async function DashboardPage() {
               role="status"
               className="mt-5 rounded-xl border border-warning/25 bg-warning/10 p-3.5 text-xs leading-5 text-warning"
             >
-              One or more YouTube scopes were not granted. Sign out and sign in again
-              to grant read-only access.
+              One or more YouTube scopes were not granted. Sign out and sign in again,
+              then keep both YouTube permissions checked.
             </div>
           ) : null}
 
@@ -218,7 +291,7 @@ export default async function DashboardPage() {
             Analytics come next
           </h3>
           <p className="mt-2 max-w-md text-sm leading-6 text-muted">
-            Channel linking and synchronization are not part of this scaffold. The
+            Channel linking and synchronization are not part of this release. The
             dashboard does not fetch or display analytics data yet.
           </p>
         </div>

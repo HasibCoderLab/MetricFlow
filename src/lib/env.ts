@@ -77,3 +77,12 @@ export function getServerEnv(): ServerEnv {
 
   return cachedEnv;
 }
+
+export function isServerEnvConfigured(): boolean {
+  try {
+    getServerEnv();
+    return true;
+  } catch {
+    return false;
+  }
+}
