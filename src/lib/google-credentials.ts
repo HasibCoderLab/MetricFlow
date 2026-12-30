@@ -231,6 +231,103 @@ export async function revokeGoogleGrantForTokens(
   }
 }
 
+export type GoogleAccessErrorCode =
+  | "not_connected"
+  | "reauth_required"
+  | "refresh_failed"
+  | "missing_scope";
+
+export class GoogleAccessError extends Error {
+  code: GoogleAccessErrorCode;
+
+  constructor(code: GoogleAccessErrorCode, message: string) {
+    super(message);
+    this.name = "GoogleAccessError";
+    this.code = code;
+  }
+}
+
+export type GoogleAccess = {
+  accessToken: string;
+  scope: string;
+  expiresAt: Date;
+};
+
+/**
+ * Returns a decrypted, currently valid Google access token for the user.
+ * Refreshes the token when it is close to expiry. Tokens never leave the server.
+ */
+export async function getValidGoogleAccessToken(userId: string): Promise<GoogleAccess> {
+  const connection = await refreshGoogleCredentialIfNeeded(userId);
+
+  if (connection.status === "not_connected") {
+    throw new GoogleAccessError(
+      "not_connected",
+      "No Google credential is stored for this account. Sign in again to reconnect.",
+    );
+  }
+
+  if (connection.status === "reauth_required") {
+    throw new GoogleAccessError(
+      "reauth_required",
+      "Google access expired and could not be renewed. Sign out and sign in again.",
+    );
+  }
+
+  if (connection.status === "refresh_failed") {
+    throw new GoogleAccessError(
+      "refresh_failed",
+      "Google access could not be refreshed right now. Try again later.",
+    );
+  }
+
+  const account = await getPrisma().account.findFirst({
+    where: { userId, provider: "google" },
+    select: {
+      providerAccountId: true,
+      credential: {
+        select: {
+          accessTokenEncrypted: true,
+          scope: true,
+          expiresAt: true,
+        },
+      },
+    },
+  });
+
+  if (!account?.credential) {
+    throw new GoogleAccessError(
+      "not_connected",
+      "No Google credential is stored for this account. Sign in again to reconnect.",
+    );
+  }
+
+  if (!hasRequiredGoogleScopes(account.credential.scope)) {
+    throw new GoogleAccessError(
+      "missing_scope",
+      "Google sign-in did not grant the required YouTube read-only scopes. Sign in again and allow both YouTube permissions.",
+    );
+  }
+
+  try {
+    const accessToken = decryptOAuthToken(
+      account.credential.accessTokenEncrypted,
+      getEncryptionContext(account.providerAccountId),
+    );
+
+    return {
+      accessToken,
+      scope: account.credential.scope,
+      expiresAt: account.credential.expiresAt,
+    };
+  } catch {
+    throw new GoogleAccessError(
+      "reauth_required",
+      "Stored Google access could not be read. Sign out and sign in again.",
+    );
+  }
+}
+
 export async function refreshGoogleCredentialIfNeeded(
   userId: string,
 ): Promise<GoogleConnection> {

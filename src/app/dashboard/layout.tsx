@@ -49,7 +49,8 @@ export default async function DashboardLayout({ children }: { children: ReactNod
               Read-only access
             </div>
             <p className="mt-2 text-xs leading-5 text-subtle">
-              Google permissions cover identity and the YouTube read-only scopes.
+              Google permissions cover identity and the YouTube read-only scopes. Tokens stay
+              encrypted on the server.
             </p>
           </div>
         </div>
@@ -103,7 +104,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
         </header>
 
         <main className="flex-1 px-5 py-8 sm:px-7 lg:px-10 lg:py-10">
-          <div className="mx-auto w-full max-w-5xl">{children}</div>
+          <div className="mx-auto w-full max-w-6xl">{children}</div>
         </main>
       </div>
     </div>

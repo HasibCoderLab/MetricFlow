@@ -27,6 +27,11 @@ const tokenEncryptionKeySchema = z
     return Buffer.from(value, "base64").length === 32;
   }, "must be a standard base64-encoded 32-byte key");
 
+const optionalCronSecretSchema = z.preprocess(
+  (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+  z.string().trim().min(16, "must be at least 16 characters").optional(),
+);
+
 const serverEnvSchema = z.object({
   APP_URL: appUrlSchema,
   DATABASE_URL: z
@@ -40,6 +45,7 @@ const serverEnvSchema = z.object({
   GOOGLE_CLIENT_SECRET: z.string().trim().min(1, "is required"),
   AUTH_SECRET: z.string().min(32, "must be at least 32 characters"),
   TOKEN_ENCRYPTION_KEY: tokenEncryptionKeySchema,
+  CRON_SECRET: optionalCronSecretSchema,
 });
 
 export type ServerEnv = {
@@ -49,6 +55,7 @@ export type ServerEnv = {
   GOOGLE_CLIENT_SECRET: string;
   AUTH_SECRET: string;
   TOKEN_ENCRYPTION_KEY: string;
+  CRON_SECRET?: string;
 };
 
 let cachedEnv: ServerEnv | undefined;

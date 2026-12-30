@@ -173,3 +173,76 @@ export function UserIcon({ className }: { className?: string }) {
     </StrokeIcon>
   );
 }
+
+export function RefreshIcon({ className }: { className?: string }) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4" />
+      <path d="M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4" />
+    </StrokeIcon>
+  );
+}
+
+export function DownloadIcon({ className }: { className?: string }) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="M12 4v11M7.5 11.5 12 16l4.5-4.5" />
+      <path d="M5 19.5h14" />
+    </StrokeIcon>
+  );
+}
+
+export function UsersIcon({ className }: { className?: string }) {
+  return (
+    <StrokeIcon className={className}>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 19a6 6 0 0 1 12 0" />
+      <path d="M16 5.4a3.2 3.2 0 0 1 0 5.2M17.5 14.2A6 6 0 0 1 21 19" />
+    </StrokeIcon>
+  );
+}
+
+export function ClockIcon({ className }: { className?: string }) {
+  return (
+    <StrokeIcon className={className}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </StrokeIcon>
+  );
+}
+
+export function VideoIcon({ className }: { className?: string }) {
+  return (
+    <StrokeIcon className={className}>
+      <rect x="3" y="6" width="13" height="12" rx="3" />
+      <path d="m16 10.5 4.5-2.5v8L16 13.5" />
+    </StrokeIcon>
+  );
+}
+
+export function CalendarIcon({ className }: { className?: string }) {
+  return (
+    <StrokeIcon className={className}>
+      <rect x="4" y="5.5" width="16" height="14" rx="3" />
+      <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
+    </StrokeIcon>
+  );
+}
+
+export function EyeIcon({ className }: { className?: string }) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+      <circle cx="12" cy="12" r="2.7" />
+    </StrokeIcon>
+  );
+}
+
+export function InfoIcon({ className }: { className?: string }) {
+  return (
+    <StrokeIcon className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 7.8v.3" />
+    </StrokeIcon>
+  );
+}
