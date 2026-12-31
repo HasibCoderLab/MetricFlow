@@ -203,6 +203,14 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         <footer className="border-t border-border/70">
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <p>MetricFlow</p>
+            <nav aria-label="Legal" className="flex gap-4">
+              <Link href="/privacy-policy" className="transition hover:text-text">
+                Privacy Policy
+              </Link>
+              <Link href="/terms-of-service" className="transition hover:text-text">
+                Terms of Service
+              </Link>
+            </nav>
             <p>Google OAuth 2.0 · Read-only YouTube access</p>
           </div>
         </footer>
